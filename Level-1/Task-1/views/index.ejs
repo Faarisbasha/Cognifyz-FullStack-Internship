@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect | Student Registration</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>CampusConnect</h1>
+        <p>Connect. Learn. Grow.</p>
+
+        <h2>Student Registration</h2>
+
+        <form action="/register" method="POST">
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name"
+                   placeholder="Enter your full name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label for="department">Department</label>
+            <select id="department" name="department" required>
+                <option value="">Select Department</option>
+                <option value="IT">Information Technology</option>
+                <option value="CSE">Computer Science</option>
+                <option value="AIDS">AI and Data Science</option>
+                <option value="ECE">Electronics and Communication</option>
+                <option value="EEE">Electrical and Electronics</option>
+                <option value="MECH">Mechanical Engineering</option>
+                <option value="CIVIL">Civil Engineering</option>
+            </select>
+
+            <label for="college">College Name</label>
+            <input type="text" id="college" name="college"
+                   placeholder="Enter your college name" required>
+
+            <button type="submit">Register Now</button>
+
+        </form>
+
+        <footer>
+            Cognifyz Internship | Level 1 - Task 1
+        </footer>
+
+    </div>
+
+</body>
+</html>
