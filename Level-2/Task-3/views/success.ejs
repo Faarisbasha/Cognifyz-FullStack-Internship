@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CampusConnect | Registration Successful</title>
+
+    <link rel="stylesheet"
+          href="/bootstrap/css/bootstrap.min.css">
+
+    <link rel="stylesheet"
+          href="/bootstrap-icons/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+        .success-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .success-card {
+            width: 100%;
+            max-width: 600px;
+            background: #172338;
+            border: 1px solid #334155;
+            border-radius: 22px;
+            padding: 35px;
+            animation: fadeIn 0.7s ease;
+        }
+
+        .success-icon {
+            width: 90px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            border-radius: 50%;
+            font-size: 45px;
+            margin: 0 auto 20px;
+            animation: popIn 0.5s ease;
+        }
+
+        .success-title {
+            color: #4ade80;
+            font-weight: 700;
+        }
+
+        .success-description {
+            color: #94a3b8;
+        }
+
+        .detail-row {
+            background: #0f172a;
+            border: 1px solid #26354d;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-label {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            color: #f1f5f9;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .detail-label i {
+            color: #60a5fa;
+            margin-right: 5px;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .success-card {
+                padding: 20px;
+            }
+
+            .success-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="success-wrapper">
+
+    <div class="success-card">
+
+        <!-- SUCCESS HEADER -->
+
+        <div class="text-center mb-4">
+
+            <div class="success-icon">
+                <i class="bi bi-check-lg"></i>
+            </div>
+
+            <h2 class="success-title">
+                Registration Successful!
+            </h2>
+
+            <p class="success-description">
+                The student has been successfully registered
+                in CampusConnect.
+            </p>
+
+            <span class="status-badge">
+                <i class="bi bi-check-circle-fill"></i>
+                Registered
+            </span>
+
+        </div>
+
+        <!-- STUDENT DETAILS -->
+
+        <div class="detail-row">
+
+            <div class="detail-label">
+                <i class="bi bi-person-badge"></i>
+                Student ID
+            </div>
+
+            <div class="detail-value">
+                #<%= id %>
+            </div>
+
+        </div>
+
+        <div class="detail-row">
+
+            <div class="detail-label">
+                <i class="bi bi-person-fill"></i>
+                Full Name
+            </div>
+
+            <div class="detail-value">
+                <%= name %>
+            </div>
+
+        </div>
+
+        <div class="detail-row">
+
+            <div class="detail-label">
+                <i class="bi bi-envelope-fill"></i>
+                Email Address
+            </div>
+
+            <div class="detail-value">
+                <%= email %>
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <div class="detail-row">
+
+                    <div class="detail-label">
+                        <i class="bi bi-mortarboard-fill"></i>
+                        Department
+                    </div>
+
+                    <div class="detail-value">
+                        <%= department %>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="detail-row">
+
+                    <div class="detail-label">
+                        <i class="bi bi-building"></i>
+                        College
+                    </div>
+
+                    <div class="detail-value">
+                        <%= college %>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- DASHBOARD BUTTON -->
+
+        <div class="d-grid mt-4">
+
+            <a href="/" class="btn btn-primary register-btn">
+
+                <i class="bi bi-arrow-left me-2"></i>
+                Back to Student Dashboard
+
+            </a>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <footer class="dashboard-footer">
+
+            <p>CampusConnect &copy; 2026</p>
+
+            <p>Cognifyz Internship | Level 2 - Task 3</p>
+
+            <p>Developed by S. Faaris Basha</p>
+
+        </footer>
+
+    </div>
+
+</div>
+
+<script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+n
