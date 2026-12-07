@@ -1,0 +1,685 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CampusConnect | Smart Dashboard</title>
+
+    <link rel="stylesheet"
+          href="/bootstrap/css/bootstrap.min.css">
+
+    <link rel="stylesheet"
+          href="/bootstrap-icons/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar navbar-dark navbar-expand-lg top-navbar">
+
+        <div class="container-fluid px-4">
+
+            <a class="navbar-brand" href="#dashboard">
+                <i class="bi bi-mortarboard-fill"></i>
+                CampusConnect
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarMenu"
+                    aria-controls="navbarMenu"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse"
+                 id="navbarMenu">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="#dashboard">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="#registration">
+                            Registration
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="#students">
+                            Students
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <div class="container-fluid">
+
+        <div class="row">
+
+            <!-- ================= SIDEBAR ================= -->
+
+            <aside class="col-lg-2 d-none d-lg-block sidebar">
+
+                <h6>WORKSPACE</h6>
+
+                <a href="#dashboard">
+                    <i class="bi bi-grid-fill"></i>
+                    Dashboard
+                </a>
+
+                <a href="#registration">
+                    <i class="bi bi-person-plus-fill"></i>
+                    Registration
+                </a>
+
+                <a href="#students">
+                    <i class="bi bi-people-fill"></i>
+                    Student Records
+                </a>
+
+                <hr>
+
+                <h6>INTERNSHIP</h6>
+
+                <p>Level 2 - Task 4</p>
+
+                <small>Advanced JavaScript</small>
+
+            </aside>
+
+            <!-- ================= MAIN CONTENT ================= -->
+
+            <main class="col-lg-10 main-content">
+
+                <!-- ================= DASHBOARD PAGE ================= -->
+
+                <section id="dashboard" class="app-page">
+
+                    <div class="welcome-banner mb-4">
+
+                        <h2>Smart Student Dashboard</h2>
+
+                        <p>
+                            Manage, search and organize
+                            student records efficiently.
+                        </p>
+
+                    </div>
+
+                    <!-- Statistics -->
+
+                    <div class="row g-3 mb-4">
+
+                        <div class="col-12 col-md-6 col-xl-4">
+
+                            <div class="stat-card">
+
+                                <i class="bi bi-people-fill"></i>
+
+                                <h3><%= students.length %></h3>
+
+                                <p>Total Students</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-12 col-md-6 col-xl-4">
+
+                            <div class="stat-card">
+
+                                <i class="bi bi-building"></i>
+
+                                <h3>7</h3>
+
+                                <p>Available Departments</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-12 col-md-6 col-xl-4">
+
+                            <div class="stat-card">
+
+                                <i class="bi bi-bar-chart-fill"></i>
+
+                                <h3>
+                                    <%= new Set(
+                                        students.map(
+                                            s => s.department
+                                        )
+                                    ).size %>
+                                </h3>
+
+                                <p>Active Departments</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Quick Actions -->
+
+                    <div class="content-card">
+
+                        <h3>Quick Actions</h3>
+
+                        <p>Choose an action to continue.</p>
+
+                        <a href="#registration"
+                           class="btn btn-primary mb-2">
+
+                            <i class="bi bi-person-plus"></i>
+                            Register Student
+
+                        </a>
+
+                        <a href="#students"
+                           class="btn btn-outline-light mb-2">
+
+                            <i class="bi bi-people"></i>
+                            View Students
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+                <!-- ================= REGISTRATION PAGE ================= -->
+
+                <section id="registration"
+                         class="app-page content-card mb-4">
+
+                    <h3>
+                        <i class="bi bi-person-plus-fill"></i>
+                        Register New Student
+                    </h3>
+
+                    <p>Enter the student details below.</p>
+
+                    <!-- Server Error -->
+
+                    <% if (error) { %>
+
+                        <div class="alert alert-danger"
+                             id="serverError">
+
+                            <%= error %>
+
+                        </div>
+
+                    <% } %>
+
+                    <!-- Registration Form -->
+
+                    <form action="/register"
+                          method="POST"
+                          id="registrationForm">
+
+                        <div class="row g-3">
+
+                            <!-- Full Name -->
+
+                            <div class="col-md-6">
+
+                                <label for="name"
+                                       class="form-label">
+                                    Full Name
+                                </label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       id="name"
+                                       name="name"
+                                       placeholder="Enter full name"
+                                       aria-describedby="nameError"
+                                       required>
+
+                                <small id="nameError"
+                                       class="field-error"
+                                       aria-live="polite"></small>
+
+                            </div>
+
+                            <!-- Email Address -->
+
+                            <div class="col-md-6">
+
+                                <label for="email"
+                                       class="form-label">
+                                    Email Address
+                                </label>
+
+                                <input type="email"
+                                       class="form-control"
+                                       id="email"
+                                       name="email"
+                                       placeholder="Enter email address"
+                                       aria-describedby="emailError"
+                                       required>
+
+                                <small id="emailError"
+                                       class="field-error"
+                                       aria-live="polite"></small>
+
+                            </div>
+
+                            <!-- Department -->
+
+                            <div class="col-md-6">
+
+                                <label for="department"
+                                       class="form-label">
+                                    Department
+                                </label>
+
+                                <select class="form-select"
+                                        id="department"
+                                        name="department"
+                                        aria-describedby="departmentError"
+                                        required>
+
+                                    <option value="">
+                                        Select Department
+                                    </option>
+
+                                    <option value="IT">
+                                        Information Technology
+                                    </option>
+
+                                    <option value="CSE">
+                                        Computer Science
+                                    </option>
+
+                                    <option value="AIDS">
+                                        Artificial Intelligence and Data Science
+                                    </option>
+
+                                    <option value="ECE">
+                                        Electronics and Communication
+                                    </option>
+
+                                    <option value="EEE">
+                                        Electrical and Electronics
+                                    </option>
+
+                                    <option value="MECH">
+                                        Mechanical Engineering
+                                    </option>
+
+                                    <option value="CIVIL">
+                                        Civil Engineering
+                                    </option>
+
+                                </select>
+
+                                <small id="departmentError"
+                                       class="field-error"
+                                       aria-live="polite"></small>
+
+                            </div>
+
+                            <!-- College Name -->
+
+                            <div class="col-md-6">
+
+                                <label for="college"
+                                       class="form-label">
+                                    College Name
+                                </label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       id="college"
+                                       name="college"
+                                       placeholder="Enter college name"
+                                       aria-describedby="collegeError"
+                                       required>
+
+                                <small id="collegeError"
+                                       class="field-error"
+                                       aria-live="polite"></small>
+
+                            </div>
+
+                            <!-- Form Buttons -->
+
+                            <div class="col-12 mt-4">
+
+                                <button type="submit"
+                                        class="btn btn-primary register-btn">
+
+                                    <i class="bi bi-person-check-fill"></i>
+
+                                    Register Student
+
+                                </button>
+
+                                <button type="reset"
+                                        class="btn btn-outline-light"
+                                        id="resetBtn">
+
+                                    <i class="bi bi-arrow-clockwise"></i>
+
+                                    Reset Form
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- ================= STUDENT RECORDS PAGE ================= -->
+
+                <section id="students"
+                         class="app-page content-card">
+
+                    <h3>
+                        <i class="bi bi-people-fill"></i>
+                        Student Records
+                    </h3>
+
+                    <p>
+                        Search, filter and sort registered students.
+                    </p>
+
+                    <!-- Search and Filter Controls -->
+
+                    <div class="row g-3 mb-4">
+
+                        <!-- Search -->
+
+                        <div class="col-md-4">
+
+                            <label for="searchInput"
+                                   class="form-label">
+                                Search Students
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="searchInput"
+                                   placeholder="Search name or email">
+
+                        </div>
+
+                        <!-- Department Filter -->
+
+                        <div class="col-md-4">
+
+                            <label for="departmentFilter"
+                                   class="form-label">
+                                Filter Department
+                            </label>
+
+                            <select class="form-select"
+                                    id="departmentFilter">
+
+                                <option value="all">
+                                    All Departments
+                                </option>
+
+                                <option value="IT">IT</option>
+                                <option value="CSE">CSE</option>
+                                <option value="AIDS">AIDS</option>
+                                <option value="ECE">ECE</option>
+                                <option value="EEE">EEE</option>
+                                <option value="MECH">MECH</option>
+                                <option value="CIVIL">CIVIL</option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Sorting -->
+
+                        <div class="col-md-4">
+
+                            <label for="sortSelect"
+                                   class="form-label">
+                                Sort Students
+                            </label>
+
+                            <select class="form-select"
+                                    id="sortSelect">
+
+                                <option value="default">
+                                    Default Order
+                                </option>
+
+                                <option value="az">
+                                    Name A-Z
+                                </option>
+
+                                <option value="za">
+                                    Name Z-A
+                                </option>
+
+                                <option value="newest">
+                                    Newest First
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Results Counter -->
+
+                    <div class="d-flex justify-content-between
+                                align-items-center mb-3">
+
+                        <span id="resultCount"
+                              aria-live="polite">
+
+                            Showing <%= students.length %>
+                            of <%= students.length %> students
+
+                        </span>
+
+                        <button class="btn btn-outline-light btn-sm"
+                                id="clearFilters"
+                                type="button">
+
+                            <i class="bi bi-arrow-clockwise"></i>
+
+                            Clear Filters
+
+                        </button>
+
+                    </div>
+
+                    <!-- Student Records Table -->
+
+                    <div class="table-responsive">
+
+                        <table class="table table-dark
+                                      table-hover align-middle">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Department</th>
+                                    <th>College</th>
+                                    <th>Status</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="studentTable">
+
+                                <% students.forEach(student => { %>
+
+                                    <tr class="student-row"
+                                        data-id="<%= student.id %>"
+                                        data-name="<%= student.name %>"
+                                        data-email="<%= student.email %>"
+                                        data-department="<%= student.department %>">
+
+                                        <td>
+                                            <%= student.id %>
+                                        </td>
+
+                                        <td>
+                                            <%= student.name %>
+                                        </td>
+
+                                        <td>
+                                            <%= student.email %>
+                                        </td>
+
+                                        <td>
+
+                                            <span class="department-badge">
+                                                <%= student.department %>
+                                            </span>
+
+                                        </td>
+
+                                        <td>
+                                            <%= student.college %>
+                                        </td>
+
+                                        <td>
+
+                                            <span class="status-badge">
+                                                Registered
+                                            </span>
+
+                                        </td>
+
+                                    </tr>
+
+                                <% }) %>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- Empty Results -->
+
+                    <div id="noResults"
+                         class="empty-state text-center py-4"
+                         <%= students.length > 0 ? 'hidden' : '' %>>
+
+                        <i class="bi bi-search"></i>
+
+                        <h5>No students found</h5>
+
+                        <p>
+                            Register a student or change your filters.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- ================= FOOTER ================= -->
+
+                <footer class="footer text-center mt-4">
+
+                    <p>
+                        CampusConnect |
+                        Cognifyz Technologies Internship
+                    </p>
+
+                    <small>
+                        Developed by S. Faaris Basha |
+                        Level 2 - Task 4
+                    </small>
+
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- ================= TOAST NOTIFICATION ================= -->
+
+    <div class="toast-container position-fixed
+                bottom-0 end-0 p-3">
+
+        <div id="notificationToast"
+             class="toast"
+             role="status"
+             aria-live="polite"
+             aria-atomic="true">
+
+            <div class="toast-header">
+
+                <strong class="me-auto">
+                    CampusConnect
+                </strong>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="toast"
+                        aria-label="Close">
+
+                </button>
+
+            </div>
+
+            <div class="toast-body"
+                 id="toastMessage">
+
+                Notification
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script src="/script.js"></script>
+
+</body>
+
+</html>
